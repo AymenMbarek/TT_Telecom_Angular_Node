@@ -1,0 +1,49 @@
+<nav class="nav">
+  <a class="nav-link" routerLink="/login">Login</a>
+  <a class="nav-link" routerLink="/acceuil" routerLinkActive="active">
+    <i class="fa fa-home"></i> Acceuil
+  </a>
+  <a class="nav-link" routerLink="/compte" routerLinkActive="active">
+    <i class="fa fa-user"></i> Compte
+  </a>
+  <a class="nav-link" routerLink="/offre" routerLinkActive="active">
+    <i class="fa fa-gift"></i> Offre
+  </a>
+  <a class="nav-link" routerLink="/internet" routerLinkActive="active">
+    <i class="fa fa-wifi"></i> Internet
+  </a>
+  <a class="nav-link" routerLink="/facture" routerLinkActive="active">
+    <i class="fa fa-file-invoice"></i> Facture
+  </a>
+</nav>
+<div class="offres-container">
+    <h2>Découvrez Nos Offres</h2>
+  
+    <!-- Choix d'abonnement -->
+    <div class="offres-options">
+      <h3>Choisissez Votre Plan</h3>
+      <div class="offre-option" *ngFor="let offre of offres">
+        <div class="offre-card">
+          <h4>{{ offre.nom }}</h4>
+          <p>{{ offre.description }}</p>
+          <p class="price">{{ offre.prix }} TND</p>
+          <button (click)="ajouterAuPanier(offre)">Ajouter au Panier</button>
+        </div>
+      </div>
+    </div>
+  
+    <!-- Offre Flash -->
+    <div class="offre-flash">
+      <h3>Offre Flash - Dernière Chance !</h3>
+      <div class="flash-card">
+        <h4>{{ flashOffre.nom }}</h4>
+        <p>{{ flashOffre.description }}</p>
+        <p class="price">{{ flashOffre.prix }} TND</p>
+        <button (click)="souscrireOffreFlash()">Souscrire</button>
+      </div>
+      <div class="timer">
+        <span>Temps restant : {{ flashOffre.dureeRestante }}</span>
+      </div>
+    </div>
+  </div>
+  

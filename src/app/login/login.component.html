@@ -1,0 +1,23 @@
+<form (ngSubmit)="onLogin()" #loginForm="ngForm">
+  <div class="form-group">
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" [(ngModel)]="email" required class="form-control" />
+  </div>
+
+  <div class="form-group">
+    <label for="password">Mot de passe</label>
+    <input type="password" id="password" name="password" [(ngModel)]="password" required class="form-control" />
+  </div>
+
+  <!-- Bouton login avec chargement -->
+  <button type="submit" class="btn-login" [disabled]="loginForm.invalid || isLoading">
+    {{ isLoading ? 'Connexion en cours...' : 'Login' }}
+  </button>
+
+  <!-- Checkbox "Rester connecté" -->
+  <div>
+    <input type="checkbox" [(ngModel)]="rememberMe" /> Rester connecté
+  </div>
+
+  <p>Pas encore de compte ? <a routerLink="/register">Créer un compte</a></p>
+</form>

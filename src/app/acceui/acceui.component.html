@@ -1,0 +1,65 @@
+<nav class="nav">
+  <a class="nav-link" routerLink="/login">Login</a>
+  <a class="nav-link" routerLink="/acceuil" routerLinkActive="active">
+    <i class="fa fa-home"></i> Acceuil
+  </a>
+  <a class="nav-link" routerLink="/compte" routerLinkActive="active">
+    <i class="fa fa-user"></i> Compte
+  </a>
+  <a class="nav-link" routerLink="/offre" routerLinkActive="active">
+    <i class="fa fa-gift"></i> Offre
+  </a>
+  <a class="nav-link" routerLink="/internet" routerLinkActive="active">
+    <i class="fa fa-wifi"></i> Internet
+  </a>
+  <a class="nav-link" routerLink="/facture" routerLinkActive="active">
+    <i class="fa fa-file-invoice"></i> Facture
+  </a>
+</nav><div class="acceuil-container">
+  <header class="acceuil-header">
+    <h2>Bienvenue sur Mytt</h2>
+    <p class="intro-text">
+      Gérez vos services facilement et accédez à toutes vos informations en un
+      seul endroit.
+    </p>
+  </header>
+
+  <section class="features">
+    <div class="feature-card">
+      <i class="fa fa-user-circle"></i>
+      <h3>Mon Compte</h3>
+      <p>
+        Consultez et modifiez vos informations personnelles en toute sécurité.
+      </p>
+      <a routerLink="/compte" class="btn">Voir Plus</a>
+    </div>
+
+    <div class="feature-card">
+      <i class="fa fa-gift"></i>
+      <h3>Offres Spéciales</h3>
+      <p>Découvrez nos dernières promotions et avantages exclusifs.</p>
+      <a routerLink="/offre" class="btn">Voir Plus</a>
+    </div>
+
+    <div class="feature-card">
+      <i class="fa fa-file-invoice"></i>
+      <h3>Factures</h3>
+      <p>Gérez vos factures et suivez vos paiements en toute simplicité.</p>
+      <a routerLink="/facture" class="btn">Voir Plus</a>
+    </div>
+
+    <div class="feature-card">
+      <i class="fa fa-wifi"></i>
+      <h3>Internet</h3>
+      <p>
+        Gérez votre consommation internet et découvrez nos offres de connexion.
+      </p>
+      <a routerLink="/internet" class="btn">Voir Plus</a>
+    </div>
+  </section>
+</div>
+
+<main>
+  <router-outlet></router-outlet>
+</main>
+

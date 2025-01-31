@@ -1,0 +1,45 @@
+<div class="compte-container">
+  <header class="compte-header">
+    <h2>Mon Compte</h2>
+    <p>Gérez vos informations personnelles et vos préférences ici.</p>
+  </header>
+
+  <section class="account-details">
+    <div class="profile-card">
+      <div class="profile-info">
+        <h3>Nom Utilisateur</h3>
+        <input type="text" class="input-field" [(ngModel)]="username" name="username" />
+
+        <h3>Email</h3>
+        <input type="email" class="input-field" [(ngModel)]="email" name="email" />
+
+        <h3>Numéro de téléphone</h3>
+        <input type="tel" class="input-field" [(ngModel)]="phone" name="phone" />
+
+        <h3>Adresse</h3>
+        <textarea class="input-field" [(ngModel)]="address" name="address"></textarea>
+      </div>
+    </div>
+  </section>
+
+  <section class="settings">
+    <h3>Paramètres du Compte</h3>
+    <button class="btn update-btn" (click)="updateInfo()">Mettre à jour</button>
+    <button class="btn change-password-btn" (click)="openPasswordModal()">Changer le mot de passe</button>
+  </section>
+
+  <section *ngIf="showPasswordModal" class="password-modal">
+    <h3>Changer le Mot de Passe</h3>
+    <label>Ancien mot de passe</label>
+    <input type="password" class="input-field" [(ngModel)]="oldPassword" />
+
+    <label>Nouveau mot de passe</label>
+    <input type="password" class="input-field" [(ngModel)]="newPassword" />
+
+    <label>Confirmer le mot de passe</label>
+    <input type="password" class="input-field" [(ngModel)]="confirmPassword" />
+
+    <button class="btn save-btn" (click)="changePassword()">Enregistrer</button>
+    <button class="btn cancel-btn" (click)="closePasswordModal()">Annuler</button>
+  </section>
+</div>

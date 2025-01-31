@@ -1,0 +1,106 @@
+<nav class="nav">
+  <a class="nav-link" routerLink="/login">Login</a>
+  <a class="nav-link" routerLink="/acceuil" routerLinkActive="active">
+    <i class="fa fa-home"></i> Acceuil
+  </a>
+  <a class="nav-link" routerLink="/compte" routerLinkActive="active">
+    <i class="fa fa-user"></i> Compte
+  </a>
+  <a class="nav-link" routerLink="/offre" routerLinkActive="active">
+    <i class="fa fa-gift"></i> Offre
+  </a>
+  <a class="nav-link" routerLink="/internet" routerLinkActive="active">
+    <i class="fa fa-wifi"></i> Internet
+  </a>
+  <a class="nav-link" routerLink="/facture" routerLinkActive="active">
+    <i class="fa fa-file-invoice"></i> Facture
+  </a>
+</nav>
+
+<div class="facture-container">
+  <header class="facture-header">
+    <h2>E-Factures</h2>
+    <p>Consultez, filtrez et téléchargez vos factures récentes.</p>
+  </header>
+
+  <section class="filter-section">
+    <label for="status-filter">Filtrer par statut :</label>
+    <select id="status-filter" [(ngModel)]="statusFilter" (change)="filterFactures()" aria-label="Filtrer les factures">
+      <option value="">Tous</option>
+      <option value="Payée">Payée</option>
+      <option value="Non Payée">Non Payée</option>
+    </select>
+  </section>
+
+  <section class="facture-list">
+    <table class="facture-table" aria-label="Liste des factures">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Numéro</th>
+          <th>Montant</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let facture of paginatedFactures">
+          <td>{{ facture.date_facture | date:'dd/MM/yyyy' }}</td> 
+          <td>{{ facture.numero_facture }}</td>
+          <td>{{ facture.montant | currency }}</td>
+          <td>
+            <span [ngClass]="{'paid': facture.status === 'Payée', 'non-paid': facture.status === 'Non Payée'}">
+              {{ facture.status }}
+            </span>
+          </td>
+          <td>
+            <button class="btn btn-danger" (click)="deleteFacture(facture.id)">Supprimer</button>
+            <button class="btn btn-primary" (click)="editFacture(facture)">Modifier</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section *ngIf="selectedFacture" class="facture-edit">
+    <h3>Modifier Facture</h3>
+    <form (ngSubmit)="updateFacture(selectedFacture)">
+      <label for="numero">Numéro :</label>
+      <input id="numero" type="text" [(ngModel)]="selectedFacture.numero_facture" name="numero_facture" required />
+
+      <label for="date">Date :</label>
+      <input id="date" type="date" [(ngModel)]="selectedFacture.date_facture" name="date_facture" required />
+
+      <label for="montant">Montant :</label>
+      <input id="montant" type="number" [(ngModel)]="selectedFacture.montant" name="montant" required />
+
+      <label for="status">Statut :</label>
+      <select id="status" [(ngModel)]="selectedFacture.status" name="status">
+        <option value="Payée">Payée</option>
+        <option value="Non Payée">Non Payée</option>
+      </select>
+
+      <button type="submit" class="btn btn-success">Enregistrer</button>
+      <button type="button" class="btn btn-secondary" (click)="cancelEdit()">Annuler</button>
+    </form>
+  </section>
+
+  <section *ngIf="selectedFacture" class="facture-details">
+    <h3>Détails de la Facture</h3>
+    <p><strong>Date :</strong> {{ selectedFacture.date_facture | date:'dd/MM/yyyy' }}</p>
+    <p><strong>Numéro :</strong> {{ selectedFacture.numero_facture }}</p>
+    <p><strong>Montant :</strong> {{ selectedFacture.montant | currency }}</p>
+    <p><strong>Statut :</strong> {{ selectedFacture.status }}</p>
+    <p><strong>Services Inclus :</strong></p>
+    <ul>
+      <li *ngFor="let service of selectedFacture.services">{{ service }}</li>
+    </ul>
+    <button class="btn btn-info" (click)="closeDetails()">Fermer</button>
+  </section>
+
+  <div class="pagination">
+    <button class="btn btn-light" (click)="changePage('prev')" [disabled]="currentPage === 1">Précédent</button>
+    <span>Page {{ currentPage }} sur {{ totalPages }}</span>
+    <button class="btn btn-light" (click)="changePage('next')" [disabled]="currentPage === totalPages">Suivant</button>
+  </div>
+</div>

@@ -1,0 +1,52 @@
+<nav class="nav">
+  <a class="nav-link" routerLink="/login">Login</a>
+  <a class="nav-link" routerLink="/acceuil" routerLinkActive="active">
+    <i class="fa fa-home"></i> Acceuil
+  </a>
+  <a class="nav-link" routerLink="/compte" routerLinkActive="active">
+    <i class="fa fa-user"></i> Compte
+  </a>
+  <a class="nav-link" routerLink="/offre" routerLinkActive="active">
+    <i class="fa fa-gift"></i> Offre
+  </a>
+  <a class="nav-link" routerLink="/internet" routerLinkActive="active">
+    <i class="fa fa-wifi"></i> Internet
+  </a>
+  <a class="nav-link" routerLink="/facture" routerLinkActive="active">
+    <i class="fa fa-file-invoice"></i> Facture
+  </a>
+</nav><div class="internet-container">
+    <header class="internet-header">
+      <h2>Mes Forfaits Internet</h2>
+      <p>Gérez votre forfait et activez des options spéciales selon vos besoins.</p>
+    </header>
+  
+    <section class="current-plan">
+      <h3>Forfait Actuel</h3>
+      <div class="plan-card">
+        <p><strong>Nom du Forfait :</strong> {{ currentPlan.name }}</p>
+        <p><strong>Consommation :</strong> {{ currentPlan.dataUsed }} Go / {{ currentPlan.dataLimit }} Go</p>
+        <div class="progress-bar">
+          <div class="progress" [ngStyle]="{ 'width': getUsagePercentage() + '%' }"></div>
+        </div>
+        <p>Consommation restante : {{ currentPlan.dataLimit - currentPlan.dataUsed }} Go</p>
+      </div>
+    </section>
+  
+    <section class="available-options">
+      <h3>Options supplémentaires</h3>
+      <div *ngFor="let option of options">
+        <div class="option-card">
+          <p><strong>{{ option.name }}</strong></p>
+          <button class="btn" (click)="activateOption(option)">Activer</button>
+        </div>
+      </div>
+    </section>
+  
+    <section class="data-details">
+      <h3>Details de votre Forfait</h3>
+      <p>Vitesse de téléchargement : {{ currentPlan.downloadSpeed }} Mbps</p>
+      <p>Réseau : {{ currentPlan.networkType }}</p>
+    </section>
+  </div>
+  

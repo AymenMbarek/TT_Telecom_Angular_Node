@@ -1,0 +1,231 @@
+
+/* Style pour la section facture */
+.facture-container {
+  padding: 20px;
+}
+
+.facture-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.facture-header h2 {
+  font-size: 28px;
+  color: #2c3e50;
+}
+
+.facture-header p {
+  font-size: 18px;
+  color: #7f8c8d;
+}
+
+/* Style de la section filtre */
+.filter-section {
+  margin-bottom: 20px;
+}
+
+.filter-section label {
+  font-size: 16px;
+  color: #34495e;
+  margin-right: 10px;
+}
+
+.filter-section select {
+  padding: 8px;
+  font-size: 16px;
+  border-radius: 4px;
+  border: 1px solid #bdc3c7;
+  width: 200px;
+}
+
+/* Style pour la liste des factures */
+.facture-list {
+  margin-top: 20px;
+}
+
+.facture-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.facture-table th,
+.facture-table td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid #ecf0f1;
+}
+
+.facture-table th {
+  background-color: #34495e;
+  color: #fff;
+}
+
+.facture-table td {
+  background-color: #f5f5f5;
+}
+
+.paid {
+  color: green;
+}
+
+.non-paid {
+  color: red;
+}
+
+/* Style des boutons */
+.btn {
+  padding: 10px 15px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  border-radius: 5px;
+  transition: background-color 0.3s ease;
+}
+
+.btn-danger {
+  background-color: #e74c3c;
+  color: #fff;
+}
+
+.btn-primary {
+  background-color: #3498db;
+  color: #fff;
+}
+
+.btn-success {
+  background-color: #2ecc71;
+  color: #fff;
+}
+
+.btn-secondary {
+  background-color: #95a5a6;
+  color: #fff;
+}
+
+.btn-info {
+  background-color: #1abc9c;
+  color: #fff;
+}
+
+.btn:hover {
+  opacity: 0.8;
+}
+
+/* Style pour la pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.pagination button {
+  padding: 8px 15px;
+  border: 1px solid #bdc3c7;
+  background-color: #fff;
+  cursor: pointer;
+  margin: 0 5px;
+  font-size: 16px;
+  border-radius: 4px;
+}
+
+.pagination button:disabled {
+  background-color: #ecf0f1;
+  cursor: not-allowed;
+}
+
+.pagination span {
+  font-size: 16px;
+  color: #34495e;
+  margin: 0 10px;
+}
+
+/* Style de l'édition de facture */
+.facture-edit {
+  margin-top: 30px;
+}
+
+.facture-edit form {
+  display: grid;
+  gap: 15px;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.facture-edit label {
+  font-size: 16px;
+  color: #34495e;
+}
+
+.facture-edit input,
+.facture-edit select {
+  padding: 8px;
+  font-size: 16px;
+  border-radius: 4px;
+  border: 1px solid #bdc3c7;
+}
+
+/* Style des détails de la facture */
+.facture-details {
+  margin-top: 30px;
+  padding: 20px;
+  background-color: #ecf0f1;
+  border-radius: 8px;
+}
+
+.facture-details h3 {
+  font-size: 24px;
+  color: #2c3e50;
+  margin-bottom: 10px;
+}
+
+.facture-details p {
+  font-size: 16px;
+  color: #7f8c8d;
+  margin-bottom: 10px;
+}
+
+.facture-details ul {
+  list-style-type: none;
+  padding-left: 0;
+}
+
+.facture-details li {
+  font-size: 16px;
+  color: #34495e;
+}
+
+.facture-details button {
+  margin-top: 20px;
+}
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  padding: 15px;
+  background-color: #87ceeb; /* Bleu ciel */
+  box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.nav-link {
+  color: #fff; /* Blanc pour contraster */
+  text-decoration: none;
+  font-size: 1.2rem;
+  text-transform: uppercase;
+  transition: color 0.3s, transform 0.2s;
+}
+
+.nav-link i {
+  margin-right: 5px;
+}
+
+.nav-link:hover {
+  color: #003366; /* Bleu foncé au survol */
+  transform: scale(1.1);
+}
+
+.nav-link.active {
+  font-weight: bold;
+  color: #003366; /* Bleu foncé */
+}
